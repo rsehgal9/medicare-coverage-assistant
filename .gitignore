@@ -1,0 +1,12 @@
+# Corpus and vector store. NCD text can contain AMA-licensed CPT codes and
+# descriptions, so the corpus is never committed; ingest/fetch.py rebuilds it.
+data/
+chroma/
+
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/

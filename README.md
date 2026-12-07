@@ -60,11 +60,18 @@ noted in `eval/questions.yaml`.
 | Errors | 0 |
 | Tokens | 33,658 total, ~3,060 per query |
 
-Model: Claude Opus 5.5 at effort `medium`. Full metrics, the run configuration (generation
-model, embedding model, k, chunking parameters, collection count) and the per-question scoring
-notes are in [docs/evaluation.md](docs/evaluation.md) and [eval/scores.yaml](eval/scores.yaml).
-Run outputs quote policy text, so they aren't committed; `python -m eval.run_eval` regenerates
-one.
+Model: Claude Opus 5.5 at effort `medium`. The run is published as
+[eval/results_published/2026-12-07.json](eval/results_published/2026-12-07.json). It contains
+the run configuration (generation model, embedding model, k, chunking parameters, similarity
+threshold, collection count, commit), the metrics, and, per question, the expected and
+generated answers, citations, retrieved chunk IDs and scores, token usage, and the hand score.
+Scoring notes are in [docs/evaluation.md](docs/evaluation.md) and
+[eval/scores.yaml](eval/scores.yaml).
+
+Raw result files (`eval/results/`) are not committed, for the same AMA licensing reason as the
+corpus: any run's answers can quote policy text, and policy text can include CPT codes. The
+published copy lists retrieved chunks by ID and score only, and was scanned for CPT and HCPCS
+code patterns before committing; none were found.
 
 ### The threshold finding
 

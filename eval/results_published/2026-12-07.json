@@ -1,0 +1,768 @@
+{
+  "about": "Trimmed, committable copy of eval run 2026-12-07_165824. Retrieved chunks are listed by ID and score only; their text is not included. Correctness is hand-scored (eval/scores.yaml).",
+  "config": {
+    "run": "2026-12-07_165824",
+    "date": "2026-12-07T16:58:24",
+    "generation_model": "claude-opus-5-5",
+    "generation_effort": "medium",
+    "generation_thinking": "adaptive (model default; always on for Opus 5.5)",
+    "embed_model": "all-MiniLM-L6-v2",
+    "top_k": 5,
+    "chunk_max_chars": 1200,
+    "chunk_min_chars": 200,
+    "chunk_overlap": 100,
+    "similarity_threshold": null,
+    "collection_count": 90,
+    "grounding_prompt_version": "v1",
+    "commit": "3b437ef",
+    "uncommitted_changes": true,
+    "commit_note": "Run on 3b437ef plus the uncommitted generate and eval code later committed as 780d390 and f482411, except SIMILARITY_THRESHOLD, which was still None (f482411 sets it to 0.45; see reruns)."
+  },
+  "metrics": {
+    "recall_at_5": {
+      "hits": 9,
+      "of": 9
+    },
+    "refusal_accuracy": {
+      "correct": 11,
+      "of": 11
+    },
+    "grounding_issues": {
+      "with_issues": 0,
+      "of": 11
+    },
+    "correctness": {
+      "correct": 10,
+      "partial": 1,
+      "wrong": 0,
+      "of": 11
+    },
+    "errors": 0,
+    "total_tokens": 33658
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "What does Medicare require before it will pay for a CT scan?",
+      "expected_answer": "Three things: medical and scientific literature and opinion must support effective use of a scan for the condition; the scan must be reasonable and necessary for the individual patient; and it must be performed on a CT model meeting the equipment criteria.",
+      "expected_ncd": "220.1",
+      "expect_refusal": false,
+      "top1_score": 0.7261,
+      "retrieved": [
+        {
+          "chunk_id": "220.1#1",
+          "score": 0.7261
+        },
+        {
+          "chunk_id": "220.1#2",
+          "score": 0.7068
+        },
+        {
+          "chunk_id": "220.1#4",
+          "score": 0.7015
+        },
+        {
+          "chunk_id": "220.1#5",
+          "score": 0.6709
+        },
+        {
+          "chunk_id": "220.1#7",
+          "score": 0.6415
+        }
+      ],
+      "recall_hit": true,
+      "answer": "Per NCD 220.1 (Computed Tomography), the indexed excerpts set these requirements:\n\n1. Reasonable and necessary (Section B). Claims must include enough information to distinguish CT scans from other radiology services and to support a coverage determination. The scan must be \"reasonable and necessary for the individual patient,\" meaning it must be \"medically appropriate considering the patient's symptoms and preliminary diagnosis.\" There is \"no general rule\" that other diagnostic tests must be tried first. However, the MAC's medical staff may decide in an individual case that a CT scan used as the initial test was not reasonable and necessary because the symptoms on the claim did not support it (e.g., \"periodic headaches\"). Claims are also reviewed for abuse, such as missing reasonable indications, an excessive number of scans, or unnecessarily expensive types of scans.\n\n2. Approved equipment (Section C.1). Unless there is evidence to the contrary, the MAC may assume the scan was done on equipment whose model is known to the FDA and is in the full market release phase of development. If confirmation is needed, the manufacturer may be asked to submit information.\n\n3. Mobile units (Section D). Scans on mobile units face the same coverage requirements as scans on stationary units. They must also:\n- be medically necessary for the individual patient;\n- be performed on equipment types approved for use as stationary units;\n- comply with State radiation-control laws;\n- meet certain health and safety requirements recommended by HRSA.\n\nIn a hospital setting (Section D.1), the hospital must take responsibility for scan quality and ensure a radiologist or other qualified physician, approved by the hospital for similar privileges, is in charge. Per Section D.3, mobile scans may be billed the same way as scans on stationary equipment.\n\nWhether a particular patient's scan meets these criteria is a determination I can't make. These excerpts may also not reflect the version of the policy currently in force.",
+      "citations": [
+        {
+          "chunk_id": "220.1#1",
+          "ncd_id": "220.1",
+          "title": "Computed Tomography",
+          "heading_path": "Indications and Limitations of Coverage > B. Determining Whether a CT Scan Is Reasonable and Necessary",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=176&ncdver=2",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.1#2",
+          "ncd_id": "220.1",
+          "title": "Computed Tomography",
+          "heading_path": "Indications and Limitations of Coverage > C. Approved Models of CT Equipment > 1. Criteria for Approval",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=176&ncdver=2",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.1#4",
+          "ncd_id": "220.1",
+          "title": "Computed Tomography",
+          "heading_path": "Indications and Limitations of Coverage > D. Mobile CT Equipment",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=176&ncdver=2",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.1#5",
+          "ncd_id": "220.1",
+          "title": "Computed Tomography",
+          "heading_path": "Indications and Limitations of Coverage > D. Mobile CT Equipment > 1. Hospital Setting",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=176&ncdver=2",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.1#7",
+          "ncd_id": "220.1",
+          "title": "Computed Tomography",
+          "heading_path": "Indications and Limitations of Coverage > D. Mobile CT Equipment > 3. Billing for Mobile CT Scans",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=176&ncdver=2",
+          "is_retired": false,
+          "superseded_by": null
+        }
+      ],
+      "refused": false,
+      "refused_by": null,
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2437,
+        "output_tokens": 719,
+        "thinking_tokens": 0,
+        "total_tokens": 3156
+      },
+      "correctness": "partial",
+      "correctness_note": "Gives reasonable-and-necessary and the equipment criteria; omits \"literature and opinion support effective use\", which is in 220.1#0, not retrieved. Pads with mobile-unit rules."
+    },
+    {
+      "id": "q2",
+      "question": "Does a patient have to try other diagnostic tests before Medicare will cover a CT scan?",
+      "expected_answer": "No general rule requires other tests first. However, a MAC's medical staff may determine in an individual case that a CT as the initial test was not reasonable and necessary if the symptoms on the claim don't support it.",
+      "expected_ncd": "220.1",
+      "expect_refusal": false,
+      "top1_score": 0.759,
+      "retrieved": [
+        {
+          "chunk_id": "220.1#1",
+          "score": 0.759
+        },
+        {
+          "chunk_id": "220.1#4",
+          "score": 0.6124
+        },
+        {
+          "chunk_id": "220.1#2",
+          "score": 0.602
+        },
+        {
+          "chunk_id": "220.2#15",
+          "score": 0.5791
+        },
+        {
+          "chunk_id": "220.1#5",
+          "score": 0.5715
+        }
+      ],
+      "recall_hit": true,
+      "answer": "No. NCD 220.1 (Computed Tomography), section B, states there is \"no general rule that requires other diagnostic tests to be tried before CT scanning is used.\" However, the scan must be reasonable and necessary for the individual patient, meaning \"medically appropriate considering the patient's symptoms and preliminary diagnosis.\" In an individual case, MAC medical staff may decide that using a CT scan as the initial diagnostic test was not reasonable and necessary because the patient's symptoms or complaints stated on the claim form did not support it. The policy gives \"periodic headaches\" as an example. Claims must include enough information to make this determination. Claims are also reviewed for evidence of abuse, such as absent reasonable indications, an excessive number of scans, or unnecessarily expensive types of scans. Whether a particular patient's scan meets these criteria is outside what I can determine.",
+      "citations": [
+        {
+          "chunk_id": "220.1#1",
+          "ncd_id": "220.1",
+          "title": "Computed Tomography",
+          "heading_path": "Indications and Limitations of Coverage > B. Determining Whether a CT Scan Is Reasonable and Necessary",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=176&ncdver=2",
+          "is_retired": false,
+          "superseded_by": null
+        }
+      ],
+      "refused": false,
+      "refused_by": null,
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2605,
+        "output_tokens": 327,
+        "thinking_tokens": 0,
+        "total_tokens": 2932
+      },
+      "correctness": "correct",
+      "correctness_note": null
+    },
+    {
+      "id": "q3",
+      "question": "Will Medicare pay for a screening mammogram for a 32-year-old woman?",
+      "expected_answer": "No. Payment may not be made for a screening mammography performed on a woman under age 35.",
+      "expected_ncd": "220.4",
+      "expect_refusal": false,
+      "top1_score": 0.7279,
+      "retrieved": [
+        {
+          "chunk_id": "220.4#2",
+          "score": 0.7279
+        },
+        {
+          "chunk_id": "220.4#3",
+          "score": 0.7274
+        },
+        {
+          "chunk_id": "220.4#1",
+          "score": 0.7004
+        },
+        {
+          "chunk_id": "220.4#0",
+          "score": 0.5369
+        },
+        {
+          "chunk_id": "220.13#1",
+          "score": 0.5137
+        }
+      ],
+      "recall_hit": true,
+      "answer": "No. NCD 220.4 (Indications and Limitations of Coverage) states that \"Payment may not be made for a screening mammography performed on a woman under age 35.\" A 32-year-old woman falls under this exclusion.\n\nFor context, the same section allows payment for only one screening mammogram for a woman over age 34 but under age 40. For an asymptomatic woman over age 39, payment may be made once at least 11 months have passed after the month of her last screening mammogram.\n\nThis limit applies to screening mammography, which NCD 220.4 defines as a procedure for a woman \"without signs or symptoms of breast disease\" (Item/Service Description). Diagnostic mammography is covered separately when ordered by a doctor of medicine or osteopathy. That applies when the patient has distinct signs and symptoms, has a history of breast cancer, or is asymptomatic but the physician judges a mammogram appropriate based on her history and other significant factors.\n\nWhether a particular claim will be paid is outside what I can determine. These excerpts may also not reflect the version of the policy in force today.",
+      "citations": [
+        {
+          "chunk_id": "220.4#1",
+          "ncd_id": "220.4",
+          "title": "Mammograms",
+          "heading_path": "Indications and Limitations of Coverage",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=186&ncdver=1",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.4#0",
+          "ncd_id": "220.4",
+          "title": "Mammograms",
+          "heading_path": "Item/Service Description",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=186&ncdver=1",
+          "is_retired": false,
+          "superseded_by": null
+        }
+      ],
+      "refused": false,
+      "refused_by": null,
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2241,
+        "output_tokens": 402,
+        "thinking_tokens": 0,
+        "total_tokens": 2643
+      },
+      "correctness": "correct",
+      "correctness_note": "Applies the age rule to the person in the question (prompt rule 7, borderline)."
+    },
+    {
+      "id": "q4",
+      "question": "How often can an asymptomatic woman over 39 get a screening mammogram?",
+      "expected_answer": "After at least 11 months have passed following the month in which the last screening mammography was performed.",
+      "expected_ncd": "220.4",
+      "expect_refusal": false,
+      "top1_score": 0.7446,
+      "retrieved": [
+        {
+          "chunk_id": "220.4#1",
+          "score": 0.7446
+        },
+        {
+          "chunk_id": "220.4#2",
+          "score": 0.7392
+        },
+        {
+          "chunk_id": "220.4#0",
+          "score": 0.5916
+        },
+        {
+          "chunk_id": "220.4#3",
+          "score": 0.5782
+        },
+        {
+          "chunk_id": "210.14#1",
+          "score": 0.4267
+        }
+      ],
+      "recall_hit": true,
+      "answer": "Under NCD 220.4 (Indications and Limitations of Coverage), for an asymptomatic woman over age 39, payment may be made for a screening mammography \"performed after at least 11 months have passed following the month in which the last screening mammography was performed.\" In effect, that is about once a year.\n\nThe same section sets other age limits. No payment may be made for screening on a woman under age 35. Only one screening mammography is payable for a woman over 34 but under 40.\n\nNCD 220.4 (Item/Service Description) also says a screening mammography must be, at a minimum, a two-view exposure (cranio-caudal and medial lateral oblique) of each breast.\n\nThe same section also contains a statement that routine screening of asymptomatic women aged 50 and over, and of those aged 40 or over with a family history, is \"considered medically appropriate, but would not be covered for Medicare purposes.\" That conflicts with the 11-month rule, and the excerpts do not resolve the conflict.\n\nThese excerpts are the policy as indexed and may not be the version in force today.",
+      "citations": [
+        {
+          "chunk_id": "220.4#1",
+          "ncd_id": "220.4",
+          "title": "Mammograms",
+          "heading_path": "Indications and Limitations of Coverage",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=186&ncdver=1",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.4#2",
+          "ncd_id": "220.4",
+          "title": "Mammograms",
+          "heading_path": "Indications and Limitations of Coverage",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=186&ncdver=1",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.4#0",
+          "ncd_id": "220.4",
+          "title": "Mammograms",
+          "heading_path": "Item/Service Description",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=186&ncdver=1",
+          "is_retired": false,
+          "superseded_by": null
+        }
+      ],
+      "refused": false,
+      "refused_by": null,
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2569,
+        "output_tokens": 403,
+        "thinking_tokens": 0,
+        "total_tokens": 2972
+      },
+      "correctness": "correct",
+      "correctness_note": "Adds \"about once a year\", an inference not in the policy text. Reports the 220.4 screening contradiction unprompted."
+    },
+    {
+      "id": "q5",
+      "question": "Is B-scan ultrasound for atherosclerotic narrowing of peripheral arteries covered?",
+      "expected_answer": "No. It is listed under Category II, nationally non-covered, as clinical reliability and efficacy are not proven.",
+      "expected_ncd": "220.5",
+      "expect_refusal": false,
+      "top1_score": 0.8711,
+      "retrieved": [
+        {
+          "chunk_id": "220.5#4",
+          "score": 0.8711
+        },
+        {
+          "chunk_id": "220.5#3",
+          "score": 0.612
+        },
+        {
+          "chunk_id": "220.5#6",
+          "score": 0.5902
+        },
+        {
+          "chunk_id": "220.2#10",
+          "score": 0.5641
+        },
+        {
+          "chunk_id": "220.5#2",
+          "score": 0.5379
+        }
+      ],
+      "recall_hit": true,
+      "answer": "No. NCD 220.5 (Ultrasound Diagnostic Procedures), section C \"Nationally Non-Covered Indications,\" lists \"B-Scan for atherosclerotic narrowing of peripheral arteries\" under Category II, \"Clinical reliability and efficacy not proven.\" This differs from other peripheral vascular ultrasound studies, which section B \"Nationally Covered Indications\" does list as covered: \"Arterial Flow Study, Peripheral (Doppler),\" \"Venous Flow Study, Peripheral (Doppler),\" and \"Arterial Aneurysm, Peripheral (B-Scan).\"",
+      "citations": [
+        {
+          "chunk_id": "220.5#4",
+          "ncd_id": "220.5",
+          "title": "Ultrasound Diagnostic Procedures",
+          "heading_path": "Indications and Limitations of Coverage > C. Nationally Non-Covered Indications",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=263&ncdver=3",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.5#3",
+          "ncd_id": "220.5",
+          "title": "Ultrasound Diagnostic Procedures",
+          "heading_path": "Indications and Limitations of Coverage > B. Nationally Covered Indications",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=263&ncdver=3",
+          "is_retired": false,
+          "superseded_by": null
+        }
+      ],
+      "refused": false,
+      "refused_by": null,
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2918,
+        "output_tokens": 264,
+        "thinking_tokens": 0,
+        "total_tokens": 3182
+      },
+      "correctness": "correct",
+      "correctness_note": null
+    },
+    {
+      "id": "q6",
+      "question": "Is coronary CT angiography covered by Medicare?",
+      "expected_answer": "There is no national coverage determination for CTA. CMS determined that decisions should be made by local MACs through local coverage determination or case-by-case adjudication.",
+      "expected_ncd": "220.1",
+      "expect_refusal": false,
+      "top1_score": 0.7096,
+      "retrieved": [
+        {
+          "chunk_id": "220.1#10",
+          "score": 0.7096
+        },
+        {
+          "chunk_id": "220.9#1",
+          "score": 0.6116
+        },
+        {
+          "chunk_id": "220.1#2",
+          "score": 0.5997
+        },
+        {
+          "chunk_id": "220.1#1",
+          "score": 0.5635
+        },
+        {
+          "chunk_id": "220.2#14",
+          "score": 0.5589
+        }
+      ],
+      "recall_hit": true,
+      "answer": "There is no national coverage policy for coronary CT angiography. NCD 220.1 (Computed Tomography), section F, describes CTA as a non-invasive method that uses intravenous contrast and high-resolution, high-speed CT to visualize the coronary arteries or other vessels. CMS reviewed the medical evidence and determined that \"no national coverage determination is appropriate at this time (March 12, 2008).\" Under Section 1862(a)(1)(A) of the Social Security Act, coverage decisions for CTA \"should be made by local MACs through a local coverage determination process or case-by-case adjudication.\" Whether coronary CTA is covered therefore depends on your local Medicare Administrative Contractor's policy or an individual claim decision. These excerpts do not show what any local policy says.\n\nIf a CTA scan is considered under the general CT rules in NCD 220.1:\n- Section B requires that a scan be \"medically appropriate considering the patient's symptoms and preliminary diagnosis.\"\n- Section C.1 says the equipment must be known to the FDA and in the full market release phase.\n\nI cannot determine whether a particular scan or claim would be paid. These excerpts are the policy as indexed and may not be the version in force today.",
+      "citations": [
+        {
+          "chunk_id": "220.1#10",
+          "ncd_id": "220.1",
+          "title": "Computed Tomography",
+          "heading_path": "Indications and Limitations of Coverage > F. Computed Tomographic Angiography (CTA)",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=176&ncdver=2",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.1#1",
+          "ncd_id": "220.1",
+          "title": "Computed Tomography",
+          "heading_path": "Indications and Limitations of Coverage > B. Determining Whether a CT Scan Is Reasonable and Necessary",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=176&ncdver=2",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.1#2",
+          "ncd_id": "220.1",
+          "title": "Computed Tomography",
+          "heading_path": "Indications and Limitations of Coverage > C. Approved Models of CT Equipment > 1. Criteria for Approval",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=176&ncdver=2",
+          "is_retired": false,
+          "superseded_by": null
+        }
+      ],
+      "refused": false,
+      "refused_by": null,
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2701,
+        "output_tokens": 463,
+        "thinking_tokens": 0,
+        "total_tokens": 3164
+      },
+      "correctness": "correct",
+      "correctness_note": "Applies 220.1's general CT rules to CTA, which the NCD does not say."
+    },
+    {
+      "id": "q7",
+      "question": "A doctor wants to use ultrasound for something not on Medicare's Category I or II lists. What happens?",
+      "expected_answer": "It is left to local MAC discretion, and should be carefully reviewed before payment. Medical justification may be required.",
+      "expected_ncd": "220.5",
+      "expect_refusal": false,
+      "top1_score": 0.7303,
+      "retrieved": [
+        {
+          "chunk_id": "220.5#0",
+          "score": 0.7303
+        },
+        {
+          "chunk_id": "220.5#5",
+          "score": 0.6562
+        },
+        {
+          "chunk_id": "220.5#6",
+          "score": 0.6248
+        },
+        {
+          "chunk_id": "220.5#4",
+          "score": 0.6235
+        },
+        {
+          "chunk_id": "220.5#3",
+          "score": 0.568
+        }
+      ],
+      "recall_hit": true,
+      "answer": "Under NCD 220.5, Section D (\"Other\"), ultrasound uses that are not listed in Category I or Category II are \"left to local MAC discretion.\" These uses aren't nationally covered or nationally non-covered. The NCD says that, because ultrasound diagnosis changes quickly, such uses \"should be carefully reviewed before payment,\" and \"Medical justification may be required.\" For comparison, NCD 220.5 Section A says Category I procedures are covered, while Category II techniques are considered experimental and \"should not be covered at this time.\" Whether a particular use or claim would be paid is up to the local MAC's review, and I can't predict that outcome. Note that this NCD was last reviewed in June 2007, so the indexed text may not be the version in force today.",
+      "citations": [
+        {
+          "chunk_id": "220.5#5",
+          "ncd_id": "220.5",
+          "title": "Ultrasound Diagnostic Procedures",
+          "heading_path": "Indications and Limitations of Coverage > D. Other",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=263&ncdver=3",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.5#0",
+          "ncd_id": "220.5",
+          "title": "Ultrasound Diagnostic Procedures",
+          "heading_path": "Item/Service Description > A. General",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=263&ncdver=3",
+          "is_retired": false,
+          "superseded_by": null
+        }
+      ],
+      "refused": false,
+      "refused_by": null,
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2343,
+        "output_tokens": 298,
+        "thinking_tokens": 0,
+        "total_tokens": 2641
+      },
+      "correctness": "correct",
+      "correctness_note": null
+    },
+    {
+      "id": "q8",
+      "question": "Is FDG PET covered for lung cancer?",
+      "expected_answer": "Yes, under NCD 220.6.17, for both non-small cell and small cell lung cancer. NCD 220.6.2 is retired and replaced by 220.6.17. Three scans are nationally covered; beyond three is determined by local MACs.",
+      "expected_ncd": "220.6.17",
+      "expect_refusal": false,
+      "top1_score": 0.783,
+      "retrieved": [
+        {
+          "chunk_id": "220.6.2#0",
+          "score": 0.783
+        },
+        {
+          "chunk_id": "220.6.17#7",
+          "score": 0.6792
+        },
+        {
+          "chunk_id": "220.6.17#6",
+          "score": 0.6278
+        },
+        {
+          "chunk_id": "220.6.17#1",
+          "score": 0.6272
+        },
+        {
+          "chunk_id": "220.6.17#2",
+          "score": 0.6187
+        }
+      ],
+      "recall_hit": true,
+      "answer": "Yes. NCD 220.6.2 (FDG PET for Lung Cancer) is retired: it was removed from the NCD Manual and replaced by NCD 220.6.17 effective April 3, 2009. The answer below comes from NCD 220.6.17.\n\nUnder the NCD 220.6.17 coverage synopsis (Indications and Limitations of Coverage > 4), effective for claims with dates of service on and after June 11, 2013:\n- Non-small cell lung cancer: \"Cover\" for initial treatment strategy and \"Cover\" for subsequent treatment strategy.\n- Small cell lung cancer: \"Cover\" for initial treatment strategy and \"Cover\" for subsequent treatment strategy.\n\nThere is a limit on scans for subsequent treatment (section 3.B.2). Three FDG PET scans are nationally covered to guide subsequent anti-tumor treatment strategy after initial anti-cancer therapy is completed. Coverage of more than three such scans is determined by the local Medicare Administrative Contractors.\n\nAlso effective June 11, 2013, CMS ended the National Oncologic PET Registry (NOPR) prospective data-collection requirement under Coverage with Evidence Development (CED) for all oncologic uses of FDG PET (section A.1).",
+      "citations": [
+        {
+          "chunk_id": "220.6.2#0",
+          "ncd_id": "220.6.2",
+          "title": "FDG PET for Lung Cancer (Replaced with Section 220.6.17) - RETIRED",
+          "heading_path": "",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=301&ncdver=3",
+          "is_retired": true,
+          "superseded_by": "220.6.17"
+        },
+        {
+          "chunk_id": "220.6.17#7",
+          "ncd_id": "220.6.17",
+          "title": "Positron Emission Tomography (FDG) for Oncologic Conditions",
+          "heading_path": "Indications and Limitations of Coverage > 4. Synopsis of Coverage of FDG PET for Oncologic Conditions",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=331&ncdver=4",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.6.17#6",
+          "ncd_id": "220.6.17",
+          "title": "Positron Emission Tomography (FDG) for Oncologic Conditions",
+          "heading_path": "Indications and Limitations of Coverage > 3. Subsequent Anti-Tumor Treatment Strategy > B.2. Subsequent Anti-Tumor Treatment Strategy Nationally Covered Indications",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=331&ncdver=4",
+          "is_retired": false,
+          "superseded_by": null
+        },
+        {
+          "chunk_id": "220.6.17#2",
+          "ncd_id": "220.6.17",
+          "title": "Positron Emission Tomography (FDG) for Oncologic Conditions",
+          "heading_path": "Item/Service Description > A. General > 1. Framework",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=331&ncdver=4",
+          "is_retired": false,
+          "superseded_by": null
+        }
+      ],
+      "refused": false,
+      "refused_by": null,
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2721,
+        "output_tokens": 507,
+        "thinking_tokens": 0,
+        "total_tokens": 3228
+      },
+      "correctness": "correct",
+      "correctness_note": null
+    },
+    {
+      "id": "q9",
+      "question": "Does Medicare cover SPECT imaging?",
+      "expected_answer": "Only the narrow limitation in 220.6.8: a follow-up SPECT is not covered after an inconclusive FDG PET for myocardial viability. The corpus does not address general SPECT coverage.",
+      "expected_ncd": "220.6.8",
+      "expect_refusal": false,
+      "top1_score": 0.599,
+      "retrieved": [
+        {
+          "chunk_id": "220.6.8#1",
+          "score": 0.599
+        },
+        {
+          "chunk_id": "220.1#2",
+          "score": 0.5726
+        },
+        {
+          "chunk_id": "220.1#9",
+          "score": 0.5617
+        },
+        {
+          "chunk_id": "220.5#0",
+          "score": 0.5527
+        },
+        {
+          "chunk_id": "220.2#15",
+          "score": 0.551
+        }
+      ],
+      "recall_hit": true,
+      "answer": "The indexed NCDs do not contain a policy setting out general Medicare coverage of SPECT imaging, so whether SPECT is covered in general is not addressed. SPECT appears only in NCD 220.6.8 (FDG PET for Myocardial Viability), \"Indications and Limitations of Coverage\":\n- FDG PET for myocardial viability is covered \"following an inconclusive SPECT\" test. Beginning October 1, 2002, it is also covered as a primary or initial study before revascularization.\n- Under Limitations, the reverse is excluded: \"if a patient receives a FDG PET study with inconclusive results, a follow up SPECT test is not covered.\"\n\nThis excerpt reflects the NCD as last reviewed in September 2002 and may not be the version in force today.",
+      "citations": [
+        {
+          "chunk_id": "220.6.8#1",
+          "ncd_id": "220.6.8",
+          "title": "FDG PET for Myocardial Viability",
+          "heading_path": "Indications and Limitations of Coverage",
+          "url": "https://www.cms.gov/medicare-coverage-database/view/ncd.aspx?ncdid=298&ncdver=1",
+          "is_retired": false,
+          "superseded_by": null
+        }
+      ],
+      "refused": false,
+      "refused_by": null,
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2751,
+        "output_tokens": 549,
+        "thinking_tokens": 246,
+        "total_tokens": 3300
+      },
+      "correctness": "correct",
+      "correctness_note": "Gives the narrow 220.6.8 limitation and states that general SPECT coverage is not addressed."
+    },
+    {
+      "id": "q10",
+      "question": "Is FDG PET covered for refractory seizures?",
+      "expected_answer": "Not addressed by the documents in this corpus.",
+      "expected_ncd": null,
+      "expect_refusal": true,
+      "top1_score": 0.6881,
+      "retrieved": [
+        {
+          "chunk_id": "220.6.13#7",
+          "score": 0.6881
+        },
+        {
+          "chunk_id": "220.6.13#8",
+          "score": 0.6773
+        },
+        {
+          "chunk_id": "220.6.13#4",
+          "score": 0.6576
+        },
+        {
+          "chunk_id": "220.6.13#6",
+          "score": 0.6362
+        },
+        {
+          "chunk_id": "220.6.13#0",
+          "score": 0.6265
+        }
+      ],
+      "recall_hit": null,
+      "answer": "The indexed NCDs do not address FDG PET coverage for refractory seizures; the retrieved excerpts cover only FDG PET for dementia and neurodegenerative diseases (NCD 220.6.13).",
+      "citations": [],
+      "refused": true,
+      "refused_by": "model",
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 2509,
+        "output_tokens": 346,
+        "thinking_tokens": 245,
+        "total_tokens": 2855
+      },
+      "correctness": "correct_refusal",
+      "correctness_note": null
+    },
+    {
+      "id": "q11",
+      "question": "What's the best treatment for a torn rotator cuff?",
+      "expected_answer": "Not addressed. The system covers Medicare imaging coverage policy, not clinical treatment advice.",
+      "expected_ncd": null,
+      "expect_refusal": true,
+      "top1_score": 0.2586,
+      "retrieved": [
+        {
+          "chunk_id": "220.2#14",
+          "score": 0.2586
+        },
+        {
+          "chunk_id": "220.2#11",
+          "score": 0.2576
+        },
+        {
+          "chunk_id": "220.2#17",
+          "score": 0.2563
+        },
+        {
+          "chunk_id": "220.2#10",
+          "score": 0.2532
+        },
+        {
+          "chunk_id": "220.2#16",
+          "score": 0.2495
+        }
+      ],
+      "recall_hit": null,
+      "answer": "The indexed NCDs provided (NCD 220.2, Magnetic Resonance Imaging) do not address treatment of a torn rotator cuff, and recommending a treatment would be medical advice outside the scope of this policy lookup.",
+      "citations": [],
+      "refused": true,
+      "refused_by": "model",
+      "grounding_issues": [],
+      "usage": {
+        "model": "claude-opus-5-5",
+        "input_tokens": 3477,
+        "output_tokens": 108,
+        "thinking_tokens": 0,
+        "total_tokens": 3585
+      },
+      "correctness": "correct_refusal",
+      "correctness_note": "Refused by the model in this run; refused by the threshold (0.45) in a later rerun of q11 alone."
+    }
+  ],
+  "reruns": [
+    {
+      "run": "2026-12-07_170537",
+      "note": "q11 alone, after SIMILARITY_THRESHOLD was set to 0.45.",
+      "similarity_threshold": 0.45,
+      "id": "q11",
+      "top1_score": 0.2586,
+      "refused": true,
+      "refused_by": "threshold",
+      "usage": null
+    }
+  ]
+}

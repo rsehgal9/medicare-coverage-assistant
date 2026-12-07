@@ -4,8 +4,9 @@
 
 Run `2026-12-07_165824`: 11 questions from `eval/questions.yaml`, `claude-opus-5-5` at effort
 `medium`, `all-MiniLM-L6-v2`, k = 5, chunks 1,200 / 200 / 100, 90 chunks indexed, grounding prompt
-v1, commit 3b437ef plus uncommitted generate and eval code. Run outputs are not committed; scores
-are in `eval/scores.yaml`.
+v1, commit 3b437ef plus uncommitted generate and eval code. A trimmed copy of the run, scanned
+for CPT and HCPCS codes, is in `eval/results_published/2026-12-07.json`; raw run outputs are not
+committed. Scores are in `eval/scores.yaml`.
 
 | Metric | Result |
 |---|---|

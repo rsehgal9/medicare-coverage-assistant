@@ -111,8 +111,10 @@ no issue was found; the eval counts answers with any issue, and the CLI prints a
   sent to the Claude API; the full corpus, the embeddings, and the index stay local.
   Off-topic questions refused by the threshold are never sent.
 - NCD text can contain AMA-licensed CPT codes and descriptions, so the corpus (`data/`) and
-  eval outputs (`eval/results/`, which quote it) are never committed. `ingest/fetch.py`
-  rebuilds the corpus from the CMS API.
+  raw eval outputs (`eval/results/`, which quote it) are never committed. `ingest/fetch.py`
+  rebuilds the corpus from the CMS API. A published eval run is committed only as a trimmed
+  copy (`eval/results_published/`), with retrieved chunks listed by ID and scanned for CPT and
+  HCPCS code patterns first.
 - API credentials come from the environment (`ANTHROPIC_API_KEY`) or `ant auth login`, never
   from files in the repository.
 

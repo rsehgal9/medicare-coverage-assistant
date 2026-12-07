@@ -14,7 +14,6 @@ In full mode, questions are paced PACING_S apart to stay under the API rate limi
 """
 import argparse
 import json
-import random
 import subprocess
 import sys
 import time
@@ -22,11 +21,10 @@ from dataclasses import asdict
 from datetime import datetime
 from pathlib import Path
 
-import anthropic
 import yaml
 
 import config
-from generate.answer import answer
+from generate.answer import answer_with_retry
 from generate.prompts import GROUNDING_PROMPT_VERSION
 from ingest.embed import get_collection
 from retrieval.search import retrieve
@@ -35,27 +33,12 @@ EVAL_DIR = Path(__file__).parent
 QUESTIONS_PATH = EVAL_DIR / "questions.yaml"
 RESULTS_DIR = EVAL_DIR / "results"
 
-RETRYABLE_CODES = {408, 409, 429, 500, 502, 503, 504, 529}  # 529: Anthropic API overloaded
 MAX_ATTEMPTS = 6
-BASE_DELAY_S = 4  # 4, 8, 16, 32, 64 s between attempts, plus jitter
 PACING_S = 15  # between questions in full mode
 
 
-def _answer_with_retry(question: str, results):
-    """Returns (Answer, attempts). Re-raises the last error once attempts run out."""
-    for attempt in range(1, MAX_ATTEMPTS + 1):
-        try:
-            return answer(question, results), attempt
-        except (anthropic.APIStatusError, anthropic.APIConnectionError) as e:  # timeouts are connection errors
-            if isinstance(e, anthropic.APIStatusError) and e.status_code not in RETRYABLE_CODES:
-                raise
-            if attempt == MAX_ATTEMPTS:
-                raise
-            reason = (f"{e.status_code} {type(e).__name__}" if isinstance(e, anthropic.APIStatusError)
-                      else type(e).__name__)
-            delay = BASE_DELAY_S * 2 ** (attempt - 1) + random.uniform(0, 1)
-            print(f"    {reason}, retrying in {delay:.0f}s (attempt {attempt}/{MAX_ATTEMPTS})")
-            time.sleep(delay)
+def _log_retry(reason: str, delay: float, attempt: int) -> None:
+    print(f"    {reason}, retrying in {delay:.0f}s (attempt {attempt}/{MAX_ATTEMPTS})")
 
 
 def _git_state() -> dict:
@@ -113,7 +96,7 @@ def run_question(q: dict, retrieval_only: bool = False) -> dict:
         return record
 
     try:
-        a, attempts = _answer_with_retry(q["question"], results)
+        a, attempts = answer_with_retry(q["question"], results, MAX_ATTEMPTS, _log_retry)
     except Exception as e:  # a partial run is better than no run
         record["error"] = f"{type(e).__name__}: {e}"
         return record

@@ -9,10 +9,16 @@ Refusal levers, recorded in Answer.refused_by so the eval can count how often ea
 
 Citations are built from retrieval metadata, never from model text: the model returns chunk IDs
 only, and an ID that was not supplied is dropped and reported in grounding_issues.
+
+The client makes one attempt per call; answer_with_retry() adds retries with backoff for
+transient API errors (rate limits, overload, 5xx, timeouts, dropped connections).
 """
 import json
+import random
 import re
 import sys
+import time
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import anthropic
@@ -22,6 +28,10 @@ from generate.prompts import ANSWER_SCHEMA, GROUNDING_PROMPT, REFUSAL_TEXT, user
 
 # An NCD number such as 220.1, 220.6.17 or 20.17, not followed by more digits.
 _NCD_NUMBER = re.compile(r"(?<![\d.])\d{2,3}(?:\.\d{1,2}){1,2}(?!\.?\d)")
+
+# Status codes worth retrying. 529: Anthropic API overloaded.
+RETRYABLE_CODES = {408, 409, 429, 500, 502, 503, 504, 529}
+BASE_DELAY_S = 4  # 4, 8, 16, 32, 64 s between attempts, plus jitter
 
 _client: anthropic.Anthropic | None = None
 
@@ -141,6 +151,30 @@ def answer(question: str, results) -> Answer:
         grounding_issues=_grounding_issues(data["answer"], data["status"], cited_ids, results),
         usage=usage,
     )
+
+
+def answer_with_retry(question: str, results, max_attempts: int = 6,
+                      on_retry: Callable[[str, float, int], None] | None = None) -> tuple[Answer, int]:
+    """answer(), retrying transient API errors with exponential backoff.
+
+    Returns (Answer, attempts used). on_retry(reason, delay_s, attempt) is called before each wait.
+    Re-raises a non-transient error at once, and the last transient one when attempts run out.
+    """
+    for attempt in range(1, max_attempts + 1):
+        try:
+            return answer(question, results), attempt
+        except (anthropic.APIStatusError, anthropic.APIConnectionError) as e:  # timeouts are connection errors
+            if isinstance(e, anthropic.APIStatusError) and e.status_code not in RETRYABLE_CODES:
+                raise
+            if attempt == max_attempts:
+                raise
+            reason = (f"{e.status_code} {type(e).__name__}" if isinstance(e, anthropic.APIStatusError)
+                      else type(e).__name__)
+            delay = BASE_DELAY_S * 2 ** (attempt - 1) + random.uniform(0, 1)
+            if on_retry:
+                on_retry(reason, delay, attempt)
+            time.sleep(delay)
+    raise AssertionError("unreachable")
 
 
 if __name__ == "__main__":

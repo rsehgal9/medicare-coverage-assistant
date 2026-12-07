@@ -60,6 +60,13 @@ noted in `eval/questions.yaml`.
 | Errors | 0 |
 | Tokens | 33,658 total, ~3,060 per query |
 
+Correctness 10/11. The one partial was q1: the answer gave two of three coverage
+requirements and omitted that medical and scientific literature must support use of a
+scan for the condition, because chunk 220.1#0 was not retrieved. Generation was faithful
+to what it received — this is a retrieval miss, not a generation error. Recall@5 scored
+it a hit regardless, since other chunks from 220.1 were retrieved, which is the clearest
+demonstration of the document-level recall limitation described below.
+
 Model: Claude Opus 5.5 at effort `medium`. The run is published as
 [eval/results_published/2026-12-07.json](eval/results_published/2026-12-07.json). It contains
 the run configuration (generation model, embedding model, k, chunking parameters, similarity
@@ -173,11 +180,23 @@ length-weight the prefix, or add a reranker.
 
 **Recall is measured at document level.** It passes when any chunk from the
 expected NCD is in the top 5, so it can pass while the answer-bearing chunk is
-absent. In q1, one of the three requirements sits in a chunk that wasn't
-retrieved; recall scored a hit and the answer omitted it (scored partial). It is
-coarse, but it is stable across chunking changes, which is what allows chunking
-strategies to be compared on the same question set. Chunk-level recall would be
-stricter and would couple the eval to a specific chunker.
+absent, as in q1 below. It is coarse, but it is stable across chunking changes,
+which is what allows chunking strategies to be compared on the same question set.
+Chunk-level recall would be stricter and would couple the eval to a specific
+chunker.
+
+**Retrieval missed the chunk that answers q1.** Asked what Medicare requires
+before it will pay for a CT scan, the system retrieved five 220.1 chunks on
+reasonable-and-necessary review, equipment criteria and mobile units. It missed
+220.1#0 (Item/Service Description > A. General), which holds the core coverage
+sentence: scans are covered if "medical and scientific literature and opinion
+support the effective use of a scan for the condition". That chunk ranked 18th of
+90 (0.514, against 0.642 for fifth place), so even k = 10 would not have reached
+it. The answer gave two of the three requirements and filled the gap from
+the mobile-unit chunks, with nothing to signal that anything was missing. Recall
+still scored a hit, and the answer was scored partial. This is the one
+correctness loss in the eval, and it is a retrieval failure, not a generation
+one.
 
 **No recency logic for superseded versions.** Explicitly retired documents are
 handled via an `is_retired` flag parsed from the title, because

@@ -12,6 +12,11 @@
 4. Blocks over max_chars split at paragraph boundaries, each piece after the first starting
    with the last ~overlap characters of the previous one. Pieces keep the block's heading_path.
 
+A retired NCD skips all of this and becomes one pointer chunk: its text is the retirement
+note, its title goes in the embed-time prefix, and superseded_by is in the metadata. Short
+fragments are dominated by the title prefix when embedded, so fragmenting a retired NCD let
+it fill several top-k places with no current policy in them.
+
 text is always policy wording (body paragraphs and the policy's own headings); the
 embed-time prefix is built separately by embed_text().
 """
@@ -135,7 +140,27 @@ def _split(text: str, max_chars: int, min_chars: int, overlap: int) -> list[str]
     return pieces
 
 
+def _retired_chunk(doc: NCDDocument) -> Chunk:
+    return Chunk(
+        text=doc.retirement_note_raw or doc.title,
+        ncd_id=doc.ncd_id,
+        ncd_internal_id=doc.ncd_internal_id,
+        title=doc.title,
+        heading_path=[],
+        is_retired=True,
+        superseded_by=doc.superseded_by,
+        effective_date=doc.effective_date,
+        version=doc.version,
+        url=doc.url,
+        chunk_index=0,
+        provenance="retired",
+    )
+
+
 def chunk_document(doc: NCDDocument, max_chars: int = 1200, min_chars: int = 200, overlap: int = 100) -> list[Chunk]:
+    if doc.is_retired:
+        return [_retired_chunk(doc)]
+
     kept = []
     for s in doc.sections:
         if _is_trivial(s.body):

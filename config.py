@@ -6,6 +6,7 @@ ROOT = Path(__file__).parent
 DATA_DIR = ROOT / "data"
 RAW_DIR = DATA_DIR / "raw"
 CHROMA_DIR = DATA_DIR / "chroma"
+COLLECTION_NAME = "ncd_chunks"
 
 # --- Source: CMS Coverage API (no key needed for NCDs) ---
 COVERAGE_API_BASE = "https://api.coverage.cms.gov/v1"

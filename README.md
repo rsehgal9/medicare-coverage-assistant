@@ -45,9 +45,12 @@ Framework. Each citation links to the NCD on cms.gov.
 
 ## Results
 
-Eleven questions, written **before** the generation layer was built, so the
-prompt could not be fitted to the test. Expected answers were taken from the
-policy text by hand, not generated.
+Eleven questions, with expected answers taken from the policy text by hand, not
+generated. Nine were written **before** the generation layer was built, so the
+prompt could not be fitted to them. The expected answers for q8 (retired-policy
+handling) and q9 (SPECT, a partial answer) were finalised after early runs, as
+noted in `eval/questions.yaml`.
+
 | Metric | Result |
 |---|---|
 | Retrieval recall@5 | 9 / 9 |

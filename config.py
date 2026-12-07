@@ -29,6 +29,7 @@ assert not set(NCD_IDS) & set(HOLDOUT_IDS), "a holdout NCD is in the corpus"
 
 # --- Chunking ---
 CHUNK_MAX_CHARS = 1200
+CHUNK_MIN_CHARS = 200
 CHUNK_OVERLAP = 100
 
 # --- Retrieval ---

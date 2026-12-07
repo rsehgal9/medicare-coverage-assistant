@@ -40,4 +40,8 @@ SIMILARITY_THRESHOLD = None
 
 # --- Models ---
 EMBED_MODEL = "all-MiniLM-L6-v2"
-GENERATION_MODEL = "claude-sonnet-5-5"
+GENERATION_MODEL = "claude-opus-5-5"
+GENERATION_EFFORT = "medium"  # Opus 5.5's default, pinned so eval results record it
+GENERATION_MAX_TOKENS = 16000
+# Per-request HTTP timeout, so a stalled connection fails and is retried instead of hanging.
+GENERATION_TIMEOUT_S = 120

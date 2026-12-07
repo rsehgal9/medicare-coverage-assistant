@@ -259,10 +259,7 @@ prompt; `--show-chunks` lists what was retrieved.
 
 ## Built with Claude Code
 
-I directed the design decisions above — chunking strategy, heading nesting,
-retired-document handling, the refusal architecture and the evaluation set, as well as the implementation, and
-used Claude Code for debugging and plumbing. The expected answers
-in `eval/questions.yaml` were written by hand from the policy text.
+I directed the design decisions above — chunking strategy, heading nesting, retired-document handling, the refusal architecture and the evaluation set — and used Claude Code for implementation, debugging and plumbing. The expected answers in eval/questions.yaml were written by hand from the policy text.
 
 ## Next steps
 

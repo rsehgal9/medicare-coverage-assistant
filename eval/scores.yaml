@@ -1,0 +1,39 @@
+# Hand-scored answer correctness. Run outputs are not committed (eval/results/ is gitignored),
+# so the scores live here, keyed by run. Scale: correct | partial | wrong; refusals scored
+# correct_refusal | wrong_refusal. Claims were checked against expected_answer in
+# questions.yaml and additions against the cited chunks; proposed scores were reviewed
+# and accepted by hand on 2026-12-07.
+
+"2026-12-07_165824":
+  q1:
+    score: partial
+    note: >-
+      Gives reasonable-and-necessary and the equipment criteria; omits "literature and opinion
+      support effective use", which is in 220.1#0, not retrieved. Pads with mobile-unit rules.
+  q2:
+    score: correct
+  q3:
+    score: correct
+    note: Applies the age rule to the person in the question (prompt rule 7, borderline).
+  q4:
+    score: correct
+    note: >-
+      Adds "about once a year", an inference not in the policy text. Reports the 220.4
+      screening contradiction unprompted.
+  q5:
+    score: correct
+  q6:
+    score: correct
+    note: Applies 220.1's general CT rules to CTA, which the NCD does not say.
+  q7:
+    score: correct
+  q8:
+    score: correct
+  q9:
+    score: correct
+    note: Gives the narrow 220.6.8 limitation and states that general SPECT coverage is not addressed.
+  q10:
+    score: correct_refusal
+  q11:
+    score: correct_refusal
+    note: Refused by the model in this run; refused by the threshold (0.45) in a later rerun of q11 alone.

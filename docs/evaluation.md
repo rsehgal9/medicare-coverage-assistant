@@ -1,5 +1,45 @@
 # Evaluation
 
+## Results
+
+Run `2026-12-07_165824`: 11 questions from `eval/questions.yaml`, `claude-opus-5-5` at effort
+`medium`, `all-MiniLM-L6-v2`, k = 5, chunks 1,200 / 200 / 100, 90 chunks indexed, grounding prompt
+v1, commit 3b437ef plus uncommitted generate and eval code. Run outputs are not committed; scores
+are in `eval/scores.yaml`.
+
+| Metric | Result |
+|---|---|
+| Retrieval recall@5 (document level) | 9 / 9 |
+| Refusal accuracy | 11 / 11 |
+| Questions with grounding issues | 0 / 11 |
+| Correctness, answered questions (hand-scored) | 8 correct, 1 partial, 0 wrong (of 9) |
+| Errors | 0 |
+| Tokens | 33,658 total, about 3,060 per question |
+
+**Correctness** was scored by hand against the expected answers. Each answer's claims were checked
+against the expected answer and its additions against the cited chunks; the proposed scores were
+reviewed and accepted. Every date the answers quote appears in a cited chunk.
+
+- q1 is partial: the answer gives two of the three requirements. The missing one ("medical and
+  scientific literature and opinion support the effective use of a scan") is in 220.1#0, which
+  was not retrieved. This is a retrieval miss that document-level recall scores as a hit.
+- Scored correct, with notes: q3 applies the age rule to the person in the question ("A
+  32-year-old woman falls under this exclusion"); q4 adds "about once a year", an inference not
+  in the policy text; q6 applies NCD 220.1's general CT rules to CTA, which the NCD does not say.
+- q4 reported the 220.4 screening contradiction (see Corpus observations) without being asked.
+
+**Refusals: two failure modes, two mechanisms.** The similarity threshold (0.45) guards
+off-topic questions: q11 (rotator cuff treatment) scored 0.259. With the threshold set, a rerun
+of q11 refused before the model was called (`refused_by: threshold`, no tokens). The main run
+predates the threshold, so there q11 was refused by the model. On-topic questions the corpus
+cannot answer score like answerable ones: q10 (FDG PET for refractory seizures, a holdout)
+scored 0.688, above q9 (0.599), which is answerable. No threshold could refuse q10 without
+refusing q9. The model refused q10 on its grounding instruction instead.
+
+**Cost.** About 3,060 tokens per question on average, 33,658 in all, including q11's
+3,585-token model call that the threshold now skips. Thinking tokens were 0 on 9 of 11
+questions, and about 245 each on q9 and q10.
+
 ## Findings
 
 ### Short chunks are dominated by their title prefix
@@ -55,6 +95,9 @@ It can pass while the chunk containing the answer is absent. In the retrieval-on
   ranked third. It was retrieved, but the hit was scored on the NCD, not on that chunk.
 - q9 ("Does Medicare cover SPECT imaging?"): the hit came from 220.6.8#1. Neither chunk that
   cross-references SPECT (§220.12), 220.6.8#2 and 220.6.1#3, was in the top 5.
+- q1 ("What does Medicare require before it will pay for a CT scan?"): one of the three expected
+  requirements is in 220.1#0, which was not retrieved, and the generated answer omits it. This is
+  the one case in the full run where the gap cost correctness (q1 scored partial).
 
 Chunk-level recall would require listing expected chunk IDs per question. Those IDs come from
 the chunker, so a chunking change would mean relisting them.

@@ -10,3 +10,7 @@ chroma/
 __pycache__/
 *.pyc
 .venv/
+
+# Eval run outputs. Answers quote NCD text (see the CPT note above), and each run
+# can be regenerated with python -m eval.run_eval (generation output varies run to run).
+eval/results/

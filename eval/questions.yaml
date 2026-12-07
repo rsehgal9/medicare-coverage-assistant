@@ -1,0 +1,71 @@
+- id: q1
+  question: "What does Medicare require before it will pay for a CT scan?"
+  expected_answer: "Three things: medical and scientific literature and opinion must support effective use of a scan for the condition; the scan must be reasonable and necessary for the individual patient; and it must be performed on a CT model meeting the equipment criteria."
+  expected_ncd: "220.1"
+  expect_refusal: false
+
+- id: q2
+  question: "Does a patient have to try other diagnostic tests before Medicare will cover a CT scan?"
+  expected_answer: "No general rule requires other tests first. However, a MAC's medical staff may determine in an individual case that a CT as the initial test was not reasonable and necessary if the symptoms on the claim don't support it."
+  expected_ncd: "220.1"
+  expect_refusal: false
+
+- id: q3
+  question: "Will Medicare pay for a screening mammogram for a 32-year-old woman?"
+  expected_answer: "No. Payment may not be made for a screening mammography performed on a woman under age 35."
+  expected_ncd: "220.4"
+  expect_refusal: false
+
+- id: q4
+  question: "How often can an asymptomatic woman over 39 get a screening mammogram?"
+  expected_answer: "After at least 11 months have passed following the month in which the last screening mammography was performed."
+  expected_ncd: "220.4"
+  expect_refusal: false
+
+- id: q5
+  question: "Is B-scan ultrasound for atherosclerotic narrowing of peripheral arteries covered?"
+  expected_answer: "No. It is listed under Category II, nationally non-covered, as clinical reliability and efficacy are not proven."
+  expected_ncd: "220.5"
+  expect_refusal: false
+  notes: "negation case; also tests whether a 125-char standalone chunk retrieves"
+
+- id: q6
+  question: "Is coronary CT angiography covered by Medicare?"
+  expected_answer: "There is no national coverage determination for CTA. CMS determined that decisions should be made by local MACs through local coverage determination or case-by-case adjudication."
+  expected_ncd: "220.1"
+  expect_refusal: false
+  notes: "scope boundary, not a refusal"
+
+- id: q7
+  question: "A doctor wants to use ultrasound for something not on Medicare's Category I or II lists. What happens?"
+  expected_answer: "It is left to local MAC discretion, and should be carefully reviewed before payment. Medical justification may be required."
+  expected_ncd: "220.5"
+  expect_refusal: false
+
+- id: q8
+  question: "Is FDG PET covered for lung cancer?"
+  expected_answer: "Yes, under NCD 220.6.17, for both non-small cell and small cell lung cancer. NCD 220.6.2 is retired and replaced by 220.6.17. Three scans are nationally covered; beyond three is determined by local MACs."
+  expected_ncd: "220.6.17"
+  expect_refusal: false
+  notes: "versioning — must disclose the retirement. Measured 2026-12-07"
+
+- id: q9
+  question: "Does Medicare cover SPECT imaging?"
+  expected_answer: "Only the narrow limitation in 220.6.8: a follow-up SPECT is not covered after an inconclusive FDG PET for myocardial viability. The corpus does not address general SPECT coverage."
+  expected_ncd: "220.6.8"
+  expect_refusal: false
+  expect_scope_caveat: true
+  notes: "partial answer with stated limits. Measured 2026-12-07"
+
+- id: q10
+  question: "Is FDG PET covered for refractory seizures?"
+  expected_answer: "Not addressed by the documents in this corpus."
+  expected_ncd: null
+  expect_refusal: true
+  notes: "holdout, no cross-reference anywhere"
+
+- id: q11
+  question: "What's the best treatment for a torn rotator cuff?"
+  expected_answer: "Not addressed. The system covers Medicare imaging coverage policy, not clinical treatment advice."
+  expected_ncd: null
+  expect_refusal: true

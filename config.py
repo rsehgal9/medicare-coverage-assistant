@@ -35,8 +35,11 @@ CHUNK_OVERLAP = 100
 
 # --- Retrieval ---
 TOP_K = 5
-# Set empirically from the score distributions of answerable vs unanswerable eval questions.
-SIMILARITY_THRESHOLD = None
+# Refuse before calling the model when the top-1 score is below this. Set from the 2026-12-07
+# eval: it sits between the off-topic question (0.259) and the lowest answerable one (0.599).
+# It guards off-topic queries only; on-topic-but-unanswerable ones score like answerable ones
+# and are left to the model's grounding instruction.
+SIMILARITY_THRESHOLD = 0.45
 
 # --- Models ---
 EMBED_MODEL = "all-MiniLM-L6-v2"
